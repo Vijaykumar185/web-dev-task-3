@@ -1,0 +1,103 @@
+index.html
+<!DOCTYPE html>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Temperature Converter</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Temperature Converter</h2>
+
+<input type="number" id="tempInput" placeholder="Enter Temperature">
+
+<select id="unit">
+<option value="C">Celsius to Fahrenheit</option>
+<option value="F">Fahrenheit to Celsius</option>
+<option value="K">Kelvin to Celsius</option>
+</select>
+
+<button onclick="convertTemp()">Convert</button>
+
+<h3 id="result"></h3>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+style.css
+body{
+font-family: Arial;
+background:#f4f4f4;
+text-align:center;
+padding:50px;
+}
+
+.container{
+background:white;
+padding:30px;
+width:300px;
+margin:auto;
+border-radius:10px;
+box-shadow:0 0 10px #ccc;
+}
+
+input, select{
+width:90%;
+padding:10px;
+margin:10px 0;
+}
+
+button{
+padding:10px 20px;
+background:#007BFF;
+color:white;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+#result{
+margin-top:20px;
+font-size:20px;
+font-weight:bold;
+}
+script.js
+function convertTemp(){
+
+let temp = document.getElementById("tempInput").value;
+let unit = document.getElementById("unit").value;
+
+if(temp === "" || isNaN(temp)){
+document.getElementById("result").innerHTML = "Please enter a valid number";
+return;
+}
+
+temp = parseFloat(temp);
+
+if(unit === "C"){
+let result = (temp * 9/5) + 32;
+document.getElementById("result").innerHTML = result.toFixed(2) + " °F";
+}
+
+else if(unit === "F"){
+let result = (temp - 32) * 5/9;
+document.getElementById("result").innerHTML = result.toFixed(2) + " °C";
+}
+
+else if(unit === "K"){
+let result = temp - 273.15;
+document.getElementById("result").innerHTML = result.toFixed(2) + " °C";
+}
+
+}
